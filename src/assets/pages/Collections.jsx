@@ -11,7 +11,7 @@ const watches = [
     name: "The Royal Burgundy",
     category: "Classic",
     price: "₹12,999",
-    image: "/image/2m.png",
+    image: "/image/C1.png",
     imageFit: "contain",
     imageAlt: "Classic Kohinoor watch on burgundy velvet",
     description: "Elegance that never fades.",
@@ -33,7 +33,7 @@ const watches = [
     name: "The Golden Heritage",
     category: "Luxury",
     price: "₹18,999",
-    image: "/image/1.png",
+    image: "/image/1m.png",
     imageFit: "contain",
     imageAlt: "Gold Kohinoor watch on a marble display",
     description: "A statement of prestige.",
@@ -66,7 +66,7 @@ const watches = [
     name: "The Imperial Chronograph",
     category: "Sport",
     price: "₹24,999",
-    image: "/image/1.png",
+    image: "/image/1m.png",
     imageFit: "contain",
     imageAlt: "Representative Kohinoor watch image",
     description: "Precision with a commanding presence.",
@@ -80,6 +80,10 @@ export default function Collection({ cartCount = 0, onAddToCart }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All Watches");
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const searchTerm = new URLSearchParams(window.location.search)
+    .get("search")
+    ?.trim()
+    .toLowerCase() || "";
 
   const nextSlide = () => {
     setActiveIndex((current) => (current + 1) % watches.length);
@@ -107,9 +111,20 @@ export default function Collection({ cartCount = 0, onAddToCart }) {
   }, [activeIndex, isCarouselPaused]);
 
   const filteredWatches =
-    activeCategory === "All Watches"
-      ? watches
-      : watches.filter((watch) => watch.category === activeCategory);
+    watches.filter((watch) => {
+      const matchesCategory =
+        activeCategory === "All Watches" || watch.category === activeCategory;
+      const searchableText = [
+        watch.name,
+        watch.category,
+        watch.description,
+        watch.badge,
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return matchesCategory && searchableText.includes(searchTerm);
+    });
 
   const handleCarouselMouseLeave = (event) => {
     if (!event.currentTarget.contains(document.activeElement)) {
@@ -309,7 +324,11 @@ export default function Collection({ cartCount = 0, onAddToCart }) {
           </div>
 
           <div className="product-grid">
-            {filteredWatches.map((watch) => (
+            {filteredWatches.length === 0 ? (
+              <p className="search-empty" role="status">
+                No watches found for “{searchTerm}”. Try another search.
+              </p>
+            ) : filteredWatches.map((watch) => (
               <article className="product-card" key={watch.id}>
                 <div className="product-image">
                   <span className="product-badge">{watch.badge}</span>

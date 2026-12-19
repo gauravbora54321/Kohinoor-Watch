@@ -78,7 +78,7 @@ export default function Footer({ isContactPage = false, isInnerPage = false }) {
         <div className="footer-brand">
           <a href={`${homePath}#home`} className="footer-logo">
             Kohinoor
-            <small>WATCHES</small>
+            <small>Watches</small>
           </a>
 
           <p>

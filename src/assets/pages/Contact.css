@@ -21,7 +21,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("/image/bg1.jpeg") 52% center / cover no-repeat;
+  background: url("/image/bg5.png") -10% center / cover no-repeat;
   animation: contact-hero-drift 32s ease-in-out infinite alternate;
 }
 

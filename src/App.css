@@ -92,14 +92,24 @@ h2 em {
   align-items: center;
 }
 
-.brand-fallback {
+.brand-fallback,
+.footer-logo {
   display: block;
-  width: 100%;
   font: 400 34px/1 'Kaushan Script', cursive;
   text-align: center;
 }
 
-.brand-fallback small {
+.brand-fallback {
+  width: 100%;
+  color: var(--primary);
+}
+
+.footer-logo {
+  width: 170px;
+}
+
+.brand-fallback small,
+.footer-logo small {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -110,7 +120,9 @@ h2 em {
 }
 
 .brand-fallback small::before,
-.brand-fallback small::after {
+.brand-fallback small::after,
+.footer-logo small::before,
+.footer-logo small::after {
   content: "";
   height: 1px;
   flex: 1;
@@ -124,7 +136,7 @@ h2 em {
 
 .nav-link {
   position: relative;
-  color: var(--ivory);
+  color: var(--primary);
   font: 13px 'Cormorant Garamond', serif;
   transition: color .3s;
 }
@@ -150,7 +162,7 @@ h2 em {
 }
 
 .nav-link[aria-current="page"] {
-  color: var(--accent);
+  color: var(--primary);
 }
 
 .nav-link[aria-current="page"]::after {
@@ -183,6 +195,99 @@ h2 em {
   color: var(--accent);
 }
 
+.nav-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-icon-link,
+.nav-icon-button {
+  width: 24px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+}
+
+.nav-icon-link:hover,
+.nav-icon-link[aria-current="page"],
+.nav-icon-button:hover {
+  color: var(--accent);
+}
+
+.site-header :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.nav-icon-link svg,
+.nav-icon-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.nav-icon-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-search-form {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 17px);
+  right: 0;
+  width: min(340px, calc(100vw - 36px));
+  display: flex;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: #1c070e;
+  box-shadow: 0 12px 30px #0005;
+}
+
+.nav-search-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px 12px;
+  border: 0;
+  outline: 0;
+  color: var(--ivory);
+  background: transparent;
+  font-size: 13px;
+}
+
+.nav-search-form input::placeholder {
+  color: #b9a79b;
+}
+
+.nav-search-form button {
+  padding: 0 13px;
+  border: 0;
+  color: var(--primary);
+  background: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 .menu-toggle {
   display: none;
 }
@@ -200,7 +305,7 @@ h2 em {
 
   background:
     var(--primary)
-    url('/image/bg1.jpeg')
+    url('/image/bg5.png')
     center center / cover no-repeat;
 }
 
@@ -230,6 +335,7 @@ h2 em {
 
 .hero-eyebrow {
   margin-bottom: 12px;
+  color: var(--primary);
 }
 
 .hero-copy h1 {
@@ -244,7 +350,7 @@ h2 em {
   display: block;
   padding-left: 17%;
   margin-top: 18px;
-  color: var(--accent);
+  color: var(--primary);
   font-size: 15px;
   letter-spacing: .62em;
 }
@@ -412,7 +518,7 @@ h2 em {
 }
 
 .collection-overlay-artwork-luxury {
-  background: url('/image/1.png') center / 100% 100% no-repeat;
+  background: url('/image/1m.png') center / 100% 100% no-repeat;
 }
 
 .has-overlay-artwork .collection-number,
@@ -467,6 +573,13 @@ h2 em {
   justify-content: space-between;
   align-items: end;
   margin-bottom: 38px;
+}
+
+.limited-edition-copy {
+  max-width: 520px;
+  margin: 12px 0 0;
+  color: var(--tertiary);
+  font: 16px/1.6 'Cormorant Garamond', serif;
 }
 
 .product-grid {
@@ -590,7 +703,11 @@ h2 em {
 
 .brand-story-image {
   min-height: 440px;
-  background: url('/image/bg1.jpeg') center / cover no-repeat;
+  background: url('/image/bg2.png') center / cover no-repeat;
+}
+
+.brand-story-image-legacy {
+  background-image: url('/image/bg4.png');
 }
 
 .brand-story-content {
@@ -679,19 +796,6 @@ h2 em {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 40px;
   padding-block: 65px 55px;
-}
-
-.footer-logo {
-  display: inline-block;
-  font: italic 32px 'Cormorant Garamond', serif;
-}
-
-.footer-logo small {
-  display: block;
-  margin-top: 8px;
-  text-align: center;
-  font: 8px 'DM Sans', sans-serif;
-  letter-spacing: .4em;
 }
 
 .footer-brand p,
@@ -961,15 +1065,18 @@ h2 em {
     height: 66px;
   }
 
-  .brand-logo {
-    width: 128px;
-  }
-
-  .brand-fallback {
+  .brand-fallback,
+  .footer-logo {
     font-size: 30px;
   }
 
-  .brand-fallback small {
+  .brand-logo,
+  .footer-logo {
+    width: 128px;
+  }
+
+  .brand-fallback small,
+  .footer-logo small {
     font-size: 10px;
   }
 
@@ -1034,8 +1141,23 @@ h2 em {
   }
 
   .bag-link {
+    margin: 0;
+  }
+
+  .nav-actions {
+    gap: 12px;
     margin-left: auto;
-    margin-right: 15px;
+  }
+
+  .nav-icon-link,
+  .nav-icon-button {
+    width: 22px;
+  }
+
+  .nav-icon-link svg,
+  .nav-icon-button svg {
+    width: 18px;
+    height: 18px;
   }
 
   .hero-section {

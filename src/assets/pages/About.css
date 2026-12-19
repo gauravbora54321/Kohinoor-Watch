@@ -210,7 +210,7 @@
 .about-craft-image {
   position: absolute;
   inset: 0 0 0 40%;
-  background: url("/image/bg1.jpeg") 79% center / cover no-repeat;
+  background: url("/image/bg3.png") 79% center / cover no-repeat;
 }
 
 .about-craft-image::after {

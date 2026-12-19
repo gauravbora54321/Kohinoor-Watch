@@ -1,16 +1,30 @@
 
+import { Link } from "react-router-dom";
+
 export default function ProductCard({
   product,
   index = 0,
   onAddToCart
 }) {
+  const imageDestination = product.detailsPath || "#contact";
+  const navigationState = product.detailsPath
+    ? { from: `${window.location.pathname}${window.location.hash}` }
+    : undefined;
+
   return (
     <article
       className="product-card"
       data-reveal="up"
       data-delay={index}
     >
-      <a href="#contact" className="product-image">
+      <Link
+        to={imageDestination}
+        state={navigationState}
+        className="product-image"
+        aria-label={
+          product.detailsPath ? `View ${product.name} details` : undefined
+        }
+      >
 
         <img
           src={product.image}
@@ -22,7 +36,7 @@ export default function ProductCard({
           KOHINOOR EXCLUSIVE
         </span>
 
-      </a>
+      </Link>
 
       <div className="product-info">
 

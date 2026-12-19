@@ -138,7 +138,7 @@ export default function About({ cartCount = 0 }) {
         <section className="about-legacy" id="about-legacy">
           <div className="about-legacy-image" data-reveal="zoom">
             <img
-              src="/image/1.png"
+              src="/image/1m.png"
               alt="Kohinoor luxury gold watch"
               loading="lazy"
             />
