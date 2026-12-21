@@ -3,7 +3,7 @@ import AnnouncementBar from "../../components/AnnouncementBar";
 import Navbar from "../../components/Navbar";
 import Hero from "../../components/Hero";
 import Features from "../../components/Features";
-import CollectionCard from "../../components/CollectionCard";
+import CollectionCard from "../../components/Collections";
 import ProductCard from "../../components/Productcard";
 import Brandstory from "../../components/Brandstory";
 import Craftmanship from "../../components/Craftmanship";

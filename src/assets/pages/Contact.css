@@ -21,7 +21,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("/image/bg5.png") -10% center / cover no-repeat;
+  background: url("/image/bg10.png") center center / cover no-repeat;
   animation: contact-hero-drift 32s ease-in-out infinite alternate;
 }
 
@@ -57,7 +57,7 @@
 .contact-hero-copy h1 {
   margin: 0;
   color: var(--ivory);
-  font-size: clamp(88px, 12vw, 164px);
+  font-size: clamp(64px, 8vw, 120px);
   font-weight: 400;
   letter-spacing: 0.015em;
   line-height: 0.9;
@@ -505,7 +505,7 @@
   }
 
   .contact-hero-copy h1 {
-    font-size: clamp(76px, 19vw, 112px);
+    font-size: clamp(56px, 15vw, 88px);
     line-height: 0.9;
   }
 
@@ -579,7 +579,7 @@
   }
 
   .contact-hero-copy h1 {
-    font-size: 73px;
+    font-size: 56px;
     line-height: 0.9;
   }
 

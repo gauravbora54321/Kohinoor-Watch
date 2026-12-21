@@ -1,7 +1,10 @@
 
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 export default function useScrollReveal() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
 
@@ -38,5 +41,5 @@ export default function useScrollReveal() {
       observer.disconnect();
       document.documentElement.classList.remove("js-reveal");
     };
-  }, []);
+  }, [pathname]);
 }

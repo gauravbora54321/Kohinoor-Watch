@@ -43,10 +43,9 @@ export default function Navbar({
     ? "#all-watches"
     : "/collections";
   const contactHref = isContactPage ? "#contact-page" : "/contact";
-  const featuresHref = isInnerPage ? "/#features" : "#features";
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isInnerPage ? " inner-navbar" : ""}`}>
       <nav className="navbar container">
 
         <a href={`${homePath}#home`} className="brand-logo" onClick={closeMenu}>
@@ -85,7 +84,6 @@ export default function Navbar({
           >
             About
           </a>
-          <a href={featuresHref} className="nav-link" onClick={closeMenu}>Features</a>
           <a
             href={contactHref}
             className="nav-link"

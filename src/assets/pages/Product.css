@@ -1,0 +1,198 @@
+
+.product-detail-page {
+  min-height: 100vh;
+  background: var(--primary);
+  color: var(--ivory);
+}
+
+.product-detail-breadcrumb {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  gap: 12px;
+  color: var(--tertiary);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.product-detail-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.product-detail-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 110px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr) minmax(300px, .9fr);
+  gap: clamp(40px, 8vw, 110px);
+  align-items: center;
+}
+
+.product-detail-visual {
+  min-height: 560px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #713346 0%,
+    #3a111e 52%,
+    #1b080e 100%
+  );
+  border: 1px solid var(--border);
+}
+
+.product-detail-visual:before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(185,151,86,.22);
+  border-radius: 50%;
+}
+
+.product-detail-visual img {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 470px;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 24px #09030699);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.product-detail-visual:hover img {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.product-detail-stamp {
+  position: absolute;
+  top: 25px;
+  left: 28px;
+  z-index: 2;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.product-detail-kicker,
+.product-not-found > span {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.product-detail-copy h1,
+.product-not-found h1 {
+  margin: 18px 0;
+  font: 500 clamp(38px,5vw,64px)/1.02
+    'Cormorant Garamond', serif;
+}
+
+.product-detail-price {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.product-detail-rule {
+  width: 70px;
+  height: 1px;
+  background: var(--accent);
+  margin: 28px 0;
+}
+
+.product-detail-description {
+  max-width: 470px;
+  color: var(--tertiary);
+  line-height: 1.9;
+}
+
+.product-detail-points {
+  padding: 12px 0 24px 18px;
+  color: var(--tertiary);
+  line-height: 2.2;
+  font-size: 13px;
+}
+
+.product-detail-add {
+  width: 100%;
+  max-width: 420px;
+  padding: 18px 22px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--primary);
+  letter-spacing: .13em;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.product-detail-add:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.product-detail-back {
+  display: block;
+  margin-top: 22px;
+  border: 0;
+  background: none;
+  color: var(--ivory);
+  letter-spacing: .12em;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.product-detail-note {
+  max-width: 420px;
+  color: #c6b5a6;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 28px;
+}
+
+.product-not-found {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 24px;
+}
+
+.product-not-found p {
+  color: var(--tertiary);
+}
+
+.product-not-found a {
+  margin-top: 20px;
+  color: var(--accent);
+}
+
+@media(max-width: 760px) {
+  .product-detail-layout {
+    grid-template-columns: 1fr;
+    padding: 10px 18px 70px;
+    gap: 36px;
+  }
+
+  .product-detail-visual {
+    min-height: 390px;
+  }
+
+  .product-detail-visual img {
+    height: 340px;
+  }
+
+  .product-detail-breadcrumb {
+    padding: 20px 18px;
+    flex-wrap: wrap;
+  }
+}

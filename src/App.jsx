@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
+
 import Home from "./assets/pages/Home";
 import About from "./assets/pages/About";
 import Account from "./assets/pages/Account";
@@ -22,29 +23,30 @@ import useScrollReveal from "./hook/UseScrollReveal";
 export default function App() {
   useScrollReveal();
 
-  // Cart State
   const [cartItems, setCartItems] = useState(readCart);
 
   const cartCount = getCartCount(cartItems);
 
-  // Add Product To Cart
+  // Add product to cart
   const handleAddToCart = (product) => {
     setCartItems(addCartItem(product));
     window.location.assign("/cart");
   };
 
-  // Update Cart Quantity
+  // Update quantity
   const handleQuantityChange = (id, quantity) => {
     setCartItems(updateCartItemQuantity(id, quantity));
   };
 
-  // Remove Product From Cart
+  // Remove product
   const handleRemoveFromCart = (id) => {
     setCartItems(removeCartItem(id));
   };
 
   return (
     <Routes>
+
+      {/* Home */}
       <Route
         path="/"
         element={
@@ -54,8 +56,20 @@ export default function App() {
           />
         }
       />
-      <Route path="/about" element={<About cartCount={cartCount} />} />
-      <Route path="/account" element={<Account cartCount={cartCount} />} />
+
+      {/* About */}
+      <Route
+        path="/about"
+        element={<About cartCount={cartCount} />}
+      />
+
+      {/* Account */}
+      <Route
+        path="/account"
+        element={<Account cartCount={cartCount} />}
+      />
+
+      {/* Collections */}
       <Route
         path="/collections"
         element={
@@ -65,6 +79,19 @@ export default function App() {
           />
         }
       />
+
+      {/* Dynamic Product Details */}
+      <Route
+        path="/watch-details/:productId"
+        element={
+          <WatchDetails
+            cartCount={cartCount}
+            onAddToCart={handleAddToCart}
+          />
+        }
+      />
+
+      {/* Cart */}
       <Route
         path="/cart"
         element={
@@ -76,20 +103,24 @@ export default function App() {
           />
         }
       />
-      <Route path="/contact" element={<Contact cartCount={cartCount} />} />
+
+      {/* Contact */}
       <Route
-        path="/watch-details"
-        element={<WatchDetails cartCount={cartCount} />}
+        path="/contact"
+        element={<Contact cartCount={cartCount} />}
       />
+
+      {/* 404 */}
       <Route
         path="*"
         element={
-          <Home
-            cartCount={cartCount}
-            onAddToCart={handleAddToCart}
-          />
+          <div style={{ padding: "100px", textAlign: "center" }}>
+            <h1>404 - Page Not Found</h1>
+            <a href="/collections">Explore Collection</a>
+          </div>
         }
       />
+
     </Routes>
   );
 }

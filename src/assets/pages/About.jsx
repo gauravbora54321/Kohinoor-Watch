@@ -81,7 +81,7 @@ export default function About({ cartCount = 0 }) {
         >
           <div className="about-journey-image" data-reveal="zoom">
             <img
-              src="/image/2m.png"
+              src="/image/bg8.jpg"
               alt="Kohinoor classic watch on burgundy velvet"
               loading="lazy"
             />
@@ -138,7 +138,7 @@ export default function About({ cartCount = 0 }) {
         <section className="about-legacy" id="about-legacy">
           <div className="about-legacy-image" data-reveal="zoom">
             <img
-              src="/image/1m.png"
+              src="/image/bg9.jpg"
               alt="Kohinoor luxury gold watch"
               loading="lazy"
             />
